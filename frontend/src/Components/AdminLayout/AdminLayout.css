@@ -1,0 +1,88 @@
+
+.admin-layout {
+  min-height: 100vh;
+  background: #f5f6f8;
+}
+
+.admin-main {
+  min-height: 100vh;
+  margin-left: 260px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Topbar */
+
+.admin-topbar {
+  height: 85px;
+  padding: 0 30px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e8e8e8;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.admin-topbar-title h3 {
+  margin: 0;
+  color: #171717;
+  font-size: 19px;
+}
+
+.admin-topbar-title span {
+  display: block;
+  margin-top: 5px;
+  color: #888;
+  font-size: 12px;
+}
+
+.admin-menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: #171717;
+}
+
+.admin-notification-button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #eee;
+  border-radius: 50%;
+  background: white;
+  color: #333;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Main content */
+
+.admin-content {
+  flex: 1;
+  padding: 30px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .admin-main {
+    margin-left: 0;
+  }
+
+  .admin-topbar {
+    height: 70px;
+    padding: 0 18px;
+  }
+
+  .admin-menu-toggle {
+    display: block;
+  }
+
+  .admin-content {
+    padding: 18px;
+  }
+}

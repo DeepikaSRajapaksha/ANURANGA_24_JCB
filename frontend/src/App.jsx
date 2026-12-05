@@ -1,13 +1,13 @@
+
+import { Outlet } from "react-router-dom";
+
 import NavBar from "./Components/NavBar/NavBar";
 import Footer from "./Components/Footer/Footer";
 import CornerParticles from "./Components/CornerParticles/CornerParticles";
-import { Outlet } from "react-router-dom";
 
 function App() {
-
   return (
     <div className="app-layout">
-
       <CornerParticles />
 
       <NavBar />
@@ -17,7 +17,6 @@ function App() {
       </main>
 
       <Footer />
-
     </div>
   );
 }
