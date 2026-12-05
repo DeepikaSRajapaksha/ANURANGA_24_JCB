@@ -18,7 +18,7 @@ function CornerParticles() {
       },
 
       color: {
-        value: "#FFD100",
+        value: "#deb601",
       },
 
       shape: {
@@ -39,7 +39,7 @@ function CornerParticles() {
       links: {
         enable: true,
         distance: 100,
-        color: "#FFD100",
+        color: "#ebc003",
         opacity: 0.5,
         width: 1,
       },
