@@ -17,7 +17,7 @@ class UserController extends Controller
             'email',
             'role',
             'created_at'
-        )->latest()->get();
+        )->orderBy('id', 'asc')->get();
 
         return response()->json([
             'users' => $users,

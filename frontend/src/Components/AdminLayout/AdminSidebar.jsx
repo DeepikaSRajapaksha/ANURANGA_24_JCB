@@ -1,6 +1,7 @@
 
 import React from "react";
 import { NavLink, useNavigate } from "react-router-dom";
+import logo from '../../assets/logo.jpg'
 import {
   FaTachometerAlt,
   FaUsers,
@@ -88,7 +89,7 @@ function AdminSidebar({ isOpen, closeSidebar }) {
         <div className="admin-sidebar-header">
           <div className="admin-logo">
             <div className="admin-logo-icon">
-              <FaHardHat />
+              <img src={logo} alt="JCB Rental Logo" />
             </div>
 
             <div>

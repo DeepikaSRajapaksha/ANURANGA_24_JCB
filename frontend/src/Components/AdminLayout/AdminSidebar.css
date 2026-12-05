@@ -32,15 +32,21 @@
 }
 
 .admin-logo-icon {
-  width: 42px;
-  height: 42px;
+  width: 45px;
+  height: 45px;
   background: #ffcc00;
-  color: #171717;
-  border-radius: 10px;
+  border-radius: 8px;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 22px;
+}
+
+.admin-logo-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .admin-logo h2 {
