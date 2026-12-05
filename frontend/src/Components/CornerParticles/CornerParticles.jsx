@@ -94,12 +94,12 @@ function CornerParticles() {
 
 
       {/* BOTTOM LEFT */}
-      <div className="particle-corner bottom-left">
+      {/* <div className="particle-corner bottom-left">
         <Particles
           id="bottom-left-particles"
           options={options}
         />
-      </div>
+      </div> */}
 
     </div>
   );

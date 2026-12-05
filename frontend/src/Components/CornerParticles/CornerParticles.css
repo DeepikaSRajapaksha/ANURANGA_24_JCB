@@ -21,8 +21,8 @@
 .particle-corner {
   position: absolute;
 
-  width: 400px;
-  height: 300px;
+  width: 600px;
+  height: 400px;
 
   pointer-events: none;
 }
