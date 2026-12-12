@@ -1,232 +1,216 @@
 
-import React from 'react';
+import React, { useState } from 'react';
+
 import {
   View,
   Text,
-  StyleSheet,
-  ScrollView,
   TouchableOpacity,
   StatusBar,
+  ScrollView,
+  Alert,
+  ActivityIndicator,
+  StyleSheet,
 } from 'react-native';
 
-const DashboardScreen = () => {
-  const statistics = [
-    { title: 'Total Machines', value: '24', icon: '🚜' },
-    { title: 'Total Customers', value: '156', icon: '👥' },
-    { title: 'Rental Requests', value: '12', icon: '📋' },
-    { title: 'Active Rentals', value: '08', icon: '🔑' },
-  ];
-
-  return (
-    <View style={styles.container}>
-      <StatusBar backgroundColor="#171717" barStyle="light-content" />
-
-      <ScrollView showsVerticalScrollIndicator={false}>
-
-        {/* Header */}
-        <View style={styles.header}>
-          <View>
-            <Text style={styles.brand}>ANURANGA24</Text>
-            <Text style={styles.subtitle}>ADMIN PANEL</Text>
-          </View>
-
-          <TouchableOpacity style={styles.profile}>
-            <Text style={styles.profileText}>A</Text>
-          </TouchableOpacity>
-        </View>
-
-        {/* Welcome */}
-        <View style={styles.welcome}>
-          <Text style={styles.welcomeText}>Welcome Back, Admin!</Text>
-          <Text style={styles.description}>
-            Manage your rental business from here.
-          </Text>
-        </View>
-
-        {/* Statistics */}
-        <Text style={styles.sectionTitle}>Business Overview</Text>
-
-        <View style={styles.statsContainer}>
-          {statistics.map((item, index) => (
-            <View style={styles.card} key={index}>
-              <Text style={styles.icon}>{item.icon}</Text>
-              <Text style={styles.value}>{item.value}</Text>
-              <Text style={styles.cardTitle}>{item.title}</Text>
-            </View>
-          ))}
-        </View>
-
-        {/* Quick Actions */}
-        <Text style={styles.sectionTitle}>Quick Actions</Text>
-
-        <TouchableOpacity style={styles.actionButton}>
-          <Text style={styles.actionIcon}>🚜</Text>
-          <View>
-            <Text style={styles.actionTitle}>Manage Machines</Text>
-            <Text style={styles.actionDescription}>
-              Add, update and view machines
-            </Text>
-          </View>
-          <Text style={styles.arrow}>›</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.actionButton}>
-          <Text style={styles.actionIcon}>📋</Text>
-          <View>
-            <Text style={styles.actionTitle}>Rental Requests</Text>
-            <Text style={styles.actionDescription}>
-              Review customer rental requests
-            </Text>
-          </View>
-          <Text style={styles.arrow}>›</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.actionButton}>
-          <Text style={styles.actionIcon}>👥</Text>
-          <View>
-            <Text style={styles.actionTitle}>Manage Customers</Text>
-            <Text style={styles.actionDescription}>
-              View registered customers
-            </Text>
-          </View>
-          <Text style={styles.arrow}>›</Text>
-        </TouchableOpacity>
-
-        <View style={styles.footer}>
-          <Text style={styles.footerText}>
-            Anuranga24 Admin Mobile App
-          </Text>
-        </View>
-
-      </ScrollView>
-    </View>
-  );
-};
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { RootStackParamList } from '../../navigation/types';
+import { logoutUser } from '../../services/authService';
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#F5F5F5',
-  },
+  container: { flex: 1, backgroundColor: '#F4F6F8' },
   header: {
-    backgroundColor: '#171717',
-    paddingHorizontal: 22,
-    paddingTop: 55,
-    paddingBottom: 25,
+    backgroundColor: '#172A3A',
+    paddingHorizontal: 24,
+    paddingTop: 18,
+    paddingBottom: 22,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
   },
-  brand: {
-    color: '#FFD600',
-    fontSize: 23,
-    fontWeight: '900',
-    letterSpacing: 1,
-  },
-  subtitle: {
-    color: '#FFFFFF',
-    fontSize: 11,
-    letterSpacing: 3,
-    marginTop: 4,
-  },
-  profile: {
-    backgroundColor: '#FFD600',
+  brand: { color: '#FFFFFF', fontSize: 20, fontWeight: '700' },
+  headerSubtitle: { color: '#B9C6D0', fontSize: 11, marginTop: 4, letterSpacing: 1 },
+  adminIcon: {
     width: 42,
     height: 42,
-    borderRadius: 25,
+    borderRadius: 21,
+    backgroundColor: '#E8A23A',
+    alignItems: 'center',
     justifyContent: 'center',
-    alignItems: 'center',
   },
-  profileText: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#171717',
-  },
-  welcome: {
-    padding: 22,
-  },
-  welcomeText: {
-    fontSize: 22,
-    fontWeight: 'bold',
-    color: '#171717',
-  },
-  description: {
-    fontSize: 14,
-    color: '#777',
-    marginTop: 7,
-  },
-  sectionTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#171717',
-    marginHorizontal: 22,
-    marginTop: 12,
-    marginBottom: 15,
-  },
-  statsContainer: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    paddingHorizontal: 15,
-  },
-  card: {
-    width: '46%',
+  adminIconText: { color: '#172A3A', fontSize: 18, fontWeight: '700' },
+  scrollContent: { padding: 20, paddingBottom: 32 },
+  welcomeSection: { marginBottom: 24 },
+  welcomeLabel: { color: '#D18B26', fontSize: 12, fontWeight: '700', letterSpacing: 1.2 },
+  welcomeTitle: { color: '#172A3A', fontSize: 25, fontWeight: '600', marginTop: 10 },
+  userName: { color: '#172A3A', fontSize: 28, fontWeight: '700' },
+  welcomeDescription: { color: '#687784', fontSize: 14, lineHeight: 21, marginTop: 8 },
+  accountCard: { backgroundColor: '#FFFFFF', borderRadius: 12, padding: 18, marginBottom: 26 },
+  sectionTitle: { color: '#52616D', fontSize: 12, fontWeight: '700', letterSpacing: 1, marginBottom: 14 },
+  infoRow: { minHeight: 42, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  infoLabel: { color: '#77838D', fontSize: 14 },
+  infoValue: { color: '#172A3A', fontSize: 14, fontWeight: '600', flexShrink: 1, textAlign: 'right', marginLeft: 12 },
+  infoDivider: { height: StyleSheet.hairlineWidth, backgroundColor: '#E4E8EB' },
+  roleBadge: { backgroundColor: '#FFF1D8', borderRadius: 12, paddingHorizontal: 10, paddingVertical: 5 },
+  roleText: { color: '#A96808', fontSize: 11, fontWeight: '700' },
+  moduleCard: {
     backgroundColor: '#FFFFFF',
-    margin: '2%',
-    padding: 18,
-    borderRadius: 14,
-    borderLeftWidth: 4,
-    borderLeftColor: '#FFD600',
-  },
-  icon: {
-    fontSize: 27,
-  },
-  value: {
-    fontSize: 27,
-    fontWeight: 'bold',
-    color: '#171717',
-    marginTop: 10,
-  },
-  cardTitle: {
-    fontSize: 12,
-    color: '#777',
-    marginTop: 5,
-  },
-  actionButton: {
-    backgroundColor: '#FFFFFF',
-    marginHorizontal: 20,
-    marginBottom: 12,
-    padding: 17,
     borderRadius: 12,
+    padding: 16,
+    marginBottom: 12,
     flexDirection: 'row',
     alignItems: 'center',
   },
-  actionIcon: {
-    fontSize: 25,
-    marginRight: 15,
-  },
-  actionTitle: {
-    fontSize: 15,
-    fontWeight: 'bold',
-    color: '#171717',
-  },
-  actionDescription: {
-    fontSize: 11,
-    color: '#777',
-    marginTop: 5,
-  },
-  arrow: {
-    marginLeft: 'auto',
-    fontSize: 27,
-    color: '#999',
-  },
-  footer: {
-    padding: 25,
+  moduleIcon: { fontSize: 24, marginRight: 14 },
+  moduleContent: { flex: 1 },
+  moduleTitle: { color: '#172A3A', fontSize: 16, fontWeight: '600' },
+  moduleDescription: { color: '#77838D', fontSize: 13, marginTop: 4 },
+  moduleArrow: { color: '#A0AAB2', fontSize: 26 },
+  logoutButton: {
+    backgroundColor: '#B93B3B',
+    borderRadius: 10,
+    minHeight: 48,
     alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 14,
   },
-  footerText: {
-    color: '#999',
-    fontSize: 12,
-  },
+  logoutText: { color: '#FFFFFF', fontSize: 14, fontWeight: '700', letterSpacing: 1 },
+  footer: { color: '#8A959D', fontSize: 12, textAlign: 'center', marginTop: 22 },
 });
+
+type Props = NativeStackScreenProps<
+  RootStackParamList,
+  'Dashboard'
+>;
+
+function DashboardScreen({ navigation, route }: Props) {
+  const { user } = route.params;
+  const [loggingOut, setLoggingOut] = useState(false);
+
+  const handleLogout = async () => {
+    Alert.alert(
+      'Logout',
+      'Are you sure you want to logout?',
+      [
+        {
+          text: 'Cancel',
+          style: 'cancel',
+        },
+        {
+          text: 'Logout',
+          style: 'destructive',
+          onPress: async () => {
+            try {
+              setLoggingOut(true);
+              await logoutUser();
+
+              navigation.replace('Login');
+            } catch {
+              Alert.alert(
+                'Logout Error',
+                'Unable to complete logout. Please try again.'
+              );
+            } finally {
+              setLoggingOut(false);
+            }
+          },
+        },
+      ]
+    );
+  };
+
+  return (
+    <View style={styles.container}>
+      <StatusBar barStyle="light-content" />
+
+      {/* Header */}
+
+      <View style={styles.header}>
+        <View>
+          
+        </View>
+
+      </View>
+
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContent}
+      >
+        {/* Welcome */}
+
+        <View style={styles.welcomeSection}>
+          <Text style={styles.welcomeLabel}>
+            ADMINISTRATION
+          </Text>
+
+          <Text style={styles.welcomeTitle}>
+            Welcome back,
+          </Text>
+
+          <Text style={styles.userName}>
+            {user.name}!
+          </Text>
+
+          <Text style={styles.welcomeDescription}>
+            Manage your rental operations from your mobile device.
+          </Text>
+        </View>
+
+        {/* Account Information */}
+
+        <View style={styles.accountCard}>
+          <Text style={styles.sectionTitle}>
+            ACCOUNT INFORMATION
+          </Text>
+
+          <View style={styles.infoRow}>
+            <Text style={styles.infoLabel}>Name</Text>
+            <Text style={styles.infoValue}>{user.name}</Text>
+          </View>
+
+          <View style={styles.infoDivider} />
+
+          <View style={styles.infoRow}>
+            <Text style={styles.infoLabel}>Email</Text>
+            <Text style={styles.infoValue}>{user.email}</Text>
+          </View>
+
+          <View style={styles.infoDivider} />
+
+          <View style={styles.infoRow}>
+            <Text style={styles.infoLabel}>Role</Text>
+
+            <View style={styles.roleBadge}>
+              <Text style={styles.roleText}>
+                ADMIN
+              </Text>
+            </View>
+          </View>
+        </View>
+
+        {/* Logout */}
+
+        <TouchableOpacity
+          style={styles.logoutButton}
+          onPress={handleLogout}
+          disabled={loggingOut}
+          activeOpacity={0.8}
+        >
+          {loggingOut ? (
+            <ActivityIndicator color="#FFFFFF" />
+          ) : (
+            <Text style={styles.logoutText}>
+              LOGOUT
+            </Text>
+          )}
+        </TouchableOpacity>
+
+        <Text style={styles.footer}>
+          © {new Date().getFullYear()} Anuranga24 JCB Rental
+        </Text>
+
+      </ScrollView>
+    </View>
+  );
+}
 
 export default DashboardScreen;

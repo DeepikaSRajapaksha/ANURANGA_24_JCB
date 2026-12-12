@@ -1,22 +1,41 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
 
-// Public authentication route
+// ==========================================
+// WEBSITE AND MOBILE PUBLIC AUTHENTICATION
+// ==========================================
+
+// Existing website login - session authentication
 Route::post('/login', [AuthController::class, 'login']);
 
-// Authenticated routes
+// New mobile login - Sanctum token authentication
+Route::post('/mobile/login', [AuthController::class, 'mobileLogin']);
+
+
+// ==========================================
+// AUTHENTICATED ROUTES
+// ==========================================
+
 Route::middleware('auth:sanctum')->group(function () {
 
-    // Authentication
+    // Existing website authentication
     Route::get('/user', [AuthController::class, 'user']);
     Route::post('/logout', [AuthController::class, 'logout']);
 
-    // Admin-only user management
-    Route::middleware(['auth:sanctum', 'admin'])->group(function () {
+    // Mobile admin authentication
+    Route::middleware('admin')->group(function () {
+
+        Route::get('/mobile/user', [AuthController::class, 'mobileUser']);
+
+        Route::post('/mobile/logout', [AuthController::class, 'mobileLogout']);
+
+        // Existing admin user management
         Route::apiResource('users', UserController::class);
+
     });
 
 });
