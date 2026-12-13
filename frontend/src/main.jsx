@@ -19,6 +19,7 @@ import Dashboard from "./pages/Dashboard/Dashboard.jsx";
 import ProtectedRoute from "./Components/ProtectedRoute/ProtectedRoute.jsx";
 import AdminLayout from "./Components/AdminLayout/AdminLayout.jsx";
 import Users from "./pages/Dashboard/Users/Users.jsx";
+import Drivers from "./pages/Dashboard/Drivers/Drivers.jsx";
 
 import { ParticlesProvider } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
@@ -64,8 +65,8 @@ const router = createBrowserRouter([
             element: <div>Booking Management Page</div>
           },
           {
-            path: "/dashboard/customers",
-            element: <div>Customer Management Page</div>
+            path: "/dashboard/drivers",
+            element: <Drivers />
           },
           {
             path: "/dashboard/payments",

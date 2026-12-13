@@ -4,6 +4,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\API\DriverController;
 
 // ==========================================
 // WEBSITE AND MOBILE PUBLIC AUTHENTICATION
@@ -35,6 +36,9 @@ Route::middleware('auth:sanctum')->group(function () {
 
         // Existing admin user management
         Route::apiResource('users', UserController::class);
+
+        // New admin driver management
+        Route::apiResource('drivers', DriverController::class);
 
     });
 

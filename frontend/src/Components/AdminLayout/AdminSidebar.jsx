@@ -44,8 +44,8 @@ function AdminSidebar({ isOpen, closeSidebar }) {
       icon: <FaClipboardList />
     },
     {
-      title: "Customers",
-      path: "/dashboard/customers",
+      title: "Drivers",
+      path: "/dashboard/drivers",
       icon: <FaUserTie />
     },
     {

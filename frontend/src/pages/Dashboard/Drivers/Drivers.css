@@ -1,0 +1,769 @@
+
+.drivers-page {
+    padding: 25px;
+    color: #252525;
+}
+
+.drivers-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.drivers-header h2 {
+    font-size: 25px;
+    margin: 0 0 7px;
+}
+
+.drivers-header p {
+    color: #777;
+    margin: 0;
+    font-size: 14px;
+}
+
+.add-driver-btn,
+.save-driver-btn {
+    background: #ffcc00;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.driver-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.driver-stat-card {
+    padding: 20px;
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 9px;
+}
+
+.driver-stat-card span {
+    color: #777;
+    font-size: 14px;
+}
+
+.driver-stat-card h2 {
+    margin: 10px 0 0;
+    font-size: 27px;
+}
+
+.drivers-content {
+    background: white;
+    padding: 20px;
+    border: 1px solid #eee;
+    border-radius: 9px;
+}
+
+.drivers-toolbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.drivers-toolbar input,
+.drivers-toolbar select {
+    padding: 11px 13px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.drivers-toolbar input {
+    width: 350px;
+    max-width: 100%;
+}
+
+.drivers-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.drivers-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1000px;
+}
+
+.drivers-table th,
+.drivers-table td {
+    text-align: left;
+    padding: 15px 12px;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.drivers-table th {
+    background: #f8f8f8;
+    color: #666;
+    font-weight: 600;
+}
+
+.drivers-table td strong,
+.drivers-table td small {
+    display: block;
+}
+
+.drivers-table td small {
+    margin-top: 5px;
+    color: #888;
+}
+
+.driver-status {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.driver-status.available {
+    background: #e5f7eb;
+    color: #218447;
+}
+
+.driver-status.assigned {
+    background: #fff2d6;
+    color: #a66b00;
+}
+
+.driver-status.inactive {
+    background: #fce8e8;
+    color: #c0392b;
+}
+
+.driver-actions {
+    display: flex;
+    gap: 7px;
+}
+
+.driver-actions button {
+    padding: 7px 10px;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.driver-actions button:last-child {
+    color: #d33;
+}
+
+.empty-drivers {
+    text-align: center !important;
+    padding: 30px !important;
+    color: #888;
+}
+
+/* Modal */
+
+.driver-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.driver-modal {
+    background: white;
+    width: 750px;
+    max-width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 10px;
+    padding: 25px;
+}
+
+.driver-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.driver-modal-header h3 {
+    margin: 0 0 6px;
+}
+
+.driver-modal-header p {
+    margin: 0;
+    color: #888;
+    font-size: 13px;
+}
+
+.driver-modal-header button {
+    border: none;
+    background: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.driver-modal form h4 {
+    font-size: 15px;
+    margin: 20px 0 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.driver-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 17px;
+}
+
+.driver-form-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.driver-form-grid label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.driver-form-grid input,
+.driver-form-grid select {
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.driver-form-grid input:focus,
+.driver-form-grid select:focus {
+    border-color: #e5b800;
+}
+
+.full-width {
+    grid-column: span 2;
+}
+
+.driver-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.cancel-btn {
+    padding: 11px 20px;
+    background: #eee;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+
+.driver-name-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.driver-name-cell img,
+.driver-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.driver-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffcc00;
+    font-weight: 700;
+}
+
+.licence-badge {
+    display: inline-block;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.licence-badge.valid {
+    background: #e5f7eb;
+    color: #218447;
+}
+
+.licence-badge.expiring-soon {
+    background: #fff2d6;
+    color: #a66b00;
+}
+
+.licence-badge.expired {
+    background: #fce8e8;
+    color: #c0392b;
+}
+
+.licence-badge.unknown {
+    background: #eee;
+    color: #666;
+}
+
+.driver-error {
+    background: #fce8e8;
+    color: #c0392b;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.field-error {
+    color: #d33;
+    font-size: 12px;
+}
+
+.driver-actions button:first-child {
+    color: #555;
+}
+
+.driver-modal form textarea {
+    resize: vertical;
+}
+
+.driver-modal button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.driver-details-content {
+    line-height: 1.8;
+}
+
+.driver-details-photo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.licence-preview {
+    display: block;
+    max-width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    margin: 10px 0;
+}
+
+
+/* =================================
+   DRIVER PROFILE MODAL
+================================= */
+
+.driver-profile-modal {
+    width: 800px;
+    max-width: 100%;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: #fff;
+    border-radius: 14px;
+    padding: 0;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.driver-profile-header {
+    padding: 25px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.driver-profile-label {
+    color: #b18a00;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.driver-profile-header h2 {
+    font-size: 23px;
+    margin: 7px 0;
+    color: #222;
+}
+
+.driver-profile-header p {
+    color: #888;
+    font-size: 13px;
+    margin: 0;
+}
+
+.driver-profile-close {
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 50%;
+    background: #f3f3f3;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.driver-profile-close:hover {
+    background: #ffcc00;
+}
+
+/* Profile Banner */
+
+.driver-profile-banner {
+    background: #242424;
+    padding: 25px 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: white;
+}
+
+.driver-profile-avatar {
+    width: 85px;
+    height: 85px;
+    border: 3px solid #ffcc00;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #ffcc00;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.driver-profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.driver-profile-avatar span {
+    font-size: 35px;
+    font-weight: 700;
+    color: #222;
+}
+
+.driver-profile-main {
+    flex: 1;
+}
+
+.driver-profile-main h2 {
+    margin: 0 0 7px;
+    font-size: 21px;
+}
+
+.driver-profile-main p {
+    margin: 0 0 12px;
+    font-size: 12px;
+    color: #bbb;
+}
+
+.driver-profile-main .driver-status {
+    display: inline-block;
+}
+
+.driver-profile-experience {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    padding: 15px;
+    border-left: 1px solid #555;
+}
+
+.driver-profile-experience strong {
+    color: #ffcc00;
+    font-size: 28px;
+}
+
+.driver-profile-experience span {
+    font-size: 11px;
+    color: #ccc;
+}
+
+/* Sections */
+
+.driver-profile-section {
+    padding: 25px 30px;
+    border-bottom: 1px solid #eee;
+}
+
+.driver-section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.driver-section-icon {
+    width: 40px;
+    height: 40px;
+    background: #fff5cc;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+}
+
+.driver-section-title h3 {
+    margin: 0 0 5px;
+    font-size: 15px;
+    color: #222;
+}
+
+.driver-section-title p {
+    margin: 0;
+    font-size: 12px;
+    color: #888;
+}
+
+/* Information Grid */
+
+.driver-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.driver-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.driver-info-item label {
+    font-size: 11px;
+    color: #888;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.driver-info-item strong {
+    font-size: 14px;
+    color: #292929;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.driver-info-grid .full-width {
+    grid-column: span 2;
+}
+
+/* Licence Card */
+
+.driver-licence-card {
+    background: #fafafa;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.driver-licence-number {
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed #ddd;
+}
+
+.driver-licence-number label {
+    display: block;
+    color: #888;
+    font-size: 11px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.driver-licence-number h2 {
+    font-size: 23px;
+    letter-spacing: 1px;
+    margin: 0;
+    color: #252525;
+}
+
+.driver-licence-warning {
+    margin-top: 20px;
+    padding: 13px 15px;
+    background: #fff3dc;
+    border-left: 4px solid #e5a000;
+    border-radius: 5px;
+}
+
+.driver-licence-warning strong {
+    color: #9b6500;
+    font-size: 13px;
+}
+
+.driver-licence-warning p {
+    font-size: 12px;
+    color: #795b27;
+    margin: 6px 0 0;
+    line-height: 1.6;
+}
+
+/* Document */
+
+.driver-document-card {
+    padding: 15px;
+    background: #fafafa;
+    border: 1px solid #eee;
+    border-radius: 9px;
+}
+
+.driver-document-card img {
+    display: block;
+    max-width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    margin: auto;
+    border-radius: 5px;
+}
+
+.driver-document-card a {
+    display: inline-block;
+    margin-top: 15px;
+    color: #8a6a00;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.driver-no-document {
+    background: #fafafa;
+    padding: 25px;
+    text-align: center;
+    border: 1px dashed #ddd;
+    border-radius: 8px;
+    color: #888;
+}
+
+.driver-no-document span {
+    font-size: 28px;
+}
+
+.driver-no-document p {
+    font-size: 13px;
+}
+
+/* Footer */
+
+.driver-profile-footer {
+    padding: 20px 30px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    background: #fafafa;
+    border-radius: 0 0 14px 14px;
+}
+
+.driver-profile-footer button {
+    padding: 11px 19px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.driver-profile-edit {
+    background: #ffcc00;
+    border: none;
+    color: #222;
+}
+
+.driver-profile-done {
+    background: white;
+    border: 1px solid #ddd;
+    color: #444;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .driver-profile-modal {
+        max-height: 95vh;
+    }
+
+    .driver-profile-header,
+    .driver-profile-section {
+        padding: 20px;
+    }
+
+    .driver-profile-banner {
+        padding: 20px;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .driver-profile-avatar {
+        width: 65px;
+        height: 65px;
+    }
+
+    .driver-profile-main h2 {
+        font-size: 17px;
+    }
+
+    .driver-profile-experience {
+        padding: 8px;
+    }
+
+    .driver-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .driver-info-grid .full-width {
+        grid-column: span 1;
+    }
+
+    .driver-profile-footer {
+        padding: 15px 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .drivers-page {
+        padding: 15px;
+    }
+
+    .drivers-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .driver-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .drivers-toolbar {
+        flex-direction: column;
+    }
+
+    .drivers-toolbar input {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .driver-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: span 1;
+    }
+}
