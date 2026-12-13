@@ -1,12 +1,10 @@
 
 import React from 'react';
-
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import LoginScreen from './src/screens/Login/LoginScreen';
-import DashboardScreen from './src/screens/Dashboard/DashboardScreen';
-
+import BottomTabNavigator from './src/navigation/BottomTabNavigator';
 import { RootStackParamList } from './src/navigation/types';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -29,10 +27,15 @@ export default function App() {
 
         <Stack.Screen
           name="Dashboard"
-          component={DashboardScreen}
-        />
+          options={{ headerShown: false }}
+        >
+          {({ route }) => (
+            <BottomTabNavigator user={route.params.user} />
+          )}
+        </Stack.Screen>
       </Stack.Navigator>
     </NavigationContainer>
   );
 }
+
 

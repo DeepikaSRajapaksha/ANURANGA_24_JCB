@@ -1,6 +1,5 @@
 
 import React, { useState } from 'react';
-
 import {
   View,
   Text,
@@ -11,8 +10,8 @@ import {
   ActivityIndicator,
   StyleSheet,
 } from 'react-native';
-
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
+
 import { RootStackParamList } from '../../navigation/types';
 import { logoutUser } from '../../services/authService';
 
@@ -121,15 +120,6 @@ function DashboardScreen({ navigation, route }: Props) {
   return (
     <View style={styles.container}>
       <StatusBar barStyle="light-content" />
-
-      {/* Header */}
-
-      <View style={styles.header}>
-        <View>
-          
-        </View>
-
-      </View>
 
       <ScrollView
         showsVerticalScrollIndicator={false}

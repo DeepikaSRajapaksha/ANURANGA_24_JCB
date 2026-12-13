@@ -297,27 +297,6 @@ function LoginScreen({ navigation }: Props) {
 
             </TouchableOpacity>
 
-            {/* Security Information */}
-
-            <View style={styles.securityCard}>
-
-              <Text style={styles.securityIcon}>
-                🛡
-              </Text>
-
-              <View style={styles.securityContent}>
-                <Text style={styles.securityTitle}>
-                  Protected Admin Access
-                </Text>
-
-                <Text style={styles.securityDescription}>
-                  Your account is verified securely
-                  through the Anuranga24 server.
-                </Text>
-              </View>
-
-            </View>
-
             {/* Footer */}
 
             <View style={styles.footer}>

@@ -5,7 +5,9 @@ const styles = StyleSheet.create({
 
   container: {
     flex: 1,
-    backgroundColor: '#F5F5F5',
+    backgroundColor: '#F7F8FA',
+    paddingHorizontal: 16,
+    paddingTop: 12,
   },
 
   header: {
@@ -198,6 +200,18 @@ const styles = StyleSheet.create({
     fontSize: 10,
     marginTop: 25,
   },
+
+  card: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
+    padding: 16,
+    marginBottom: 16,
+    width: '100%',
+},
+
+
 
 });
 
